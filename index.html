@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter for You 🖤</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 320px;
+      height: 220px;
+      cursor: pointer;
+    }
+
+    /* Phong bì */
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #181818;
+      border: 1px solid #333;
+      border-radius: 8px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.5s ease;
+      z-index: 2;
+    }
+
+    .heart-icon {
+      width: 40px;
+      height: 40px;
+      background: #ff3366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+      font-size: 1.2rem;
+    }
+
+    /* Thư bên trong */
+    .letter {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #121212;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(0) scale(0.9);
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    /* Active state khi click */
+    .container.open .envelope {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-50px) scale(0.8);
+    }
+
+    .container.open .letter {
+      opacity: 1;
+      transform: translateY(-80px) scale(1);
+      z-index: 3;
+    }
+
+    .letter-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #222;
+      padding-bottom: 8px;
+    }
+
+    .letter-content {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #aaa;
+      margin-bottom: 16px;
+    }
+
+    .highlight {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Khung ảnh đính kèm */
+    .photo-grid {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .photo-grid img {
+      width: 50%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #333;
+      filter: grayscale(30%);
+    }
+
+    .hint {
+      position: absolute;
+      bottom: -40px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #555;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="card" onclick="openLetter()">
+    <div class="envelope">
+      <div class="heart-icon">🖤</div>
+    </div>
+
+    <div class="letter">
+      <div class="letter-title">Gửi cậu,</div>
+      <div class="letter-content">
+        Không màu mỡ hoa mỹ. Tui chỉ thấy ở cạnh cậu <span class="highlight">vui thật sự</span>, không cần gồng. 
+        <br><br>
+        Thích thì mình chốt kèo đi chung một đoạn xem sao. Chứ tui lười suy nghĩ lắm rồi ⚡✨
+      </div>
+
+      <div class="photo-grid">
+        <img src="https://via.placeholder.com/150/222222/FFFFFF?text=Photo+1" alt="Pic 1">
+        <img src="https://via.placeholder.com/150/222222/FFFFFF?text=Photo+2" alt="Pic 2">
+      </div>
+    </div>
+
+    <div class="hint" id="hint-text">CHẠM ĐỂ MỞ 🔓</div>
+  </div>
+
+  <script>
+    function openLetter() {
+      const card = document.getElementById('card');
+      const hint = document.getElementById('hint-text');
+      card.classList.toggle('open');
+      
+      if (card.classList.contains('open')) {
+        hint.style.display = 'none';
+      } else {
+        hint.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
